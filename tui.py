@@ -49,6 +49,24 @@ def ask_for_parent_directory(default: Path | None = None) -> Path | None:
     return Path(value).expanduser().resolve()
 
 
+def ask_for_output_name(default_name: str) -> str | None:
+    """Ask for the destination folder name, defaulting to the repository name."""
+
+    def validate(value: str) -> bool | str:
+        name = value.strip()
+        if not name or name in {".", ".."}:
+            return "Enter a valid folder name."
+        if "/" in name or "\\" in name or "\0" in name:
+            return "Enter one folder name without path separators."
+        return True
+
+    return questionary.text(
+        "Output folder name:",
+        default=default_name,
+        validate=validate,
+    ).ask()
+
+
 def select_repository_files(files: list[RepositoryFile]) -> list[RepositoryFile] | None:
     """Select files using paginated checkbox menus; None means cancelled."""
     if not files:

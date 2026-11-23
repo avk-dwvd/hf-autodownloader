@@ -13,6 +13,7 @@ from rich.console import Console
 from api import list_repository_files
 from downloader import download_files
 from tui import (
+    ask_for_output_name,
     ask_for_parent_directory,
     ask_for_repository,
     confirm_download,
@@ -102,7 +103,13 @@ def run(args: argparse.Namespace) -> int:
         console.print("[yellow]Cancelled.[/yellow]")
         return 130
     parent = parent.expanduser().resolve()
-    destination = destination_for(parent, repo_id, args.output_name)
+    output_name = args.output_name
+    if output_name is None:
+        output_name = ask_for_output_name(default_output_name(repo_id))
+        if output_name is None:
+            console.print("[yellow]Cancelled.[/yellow]")
+            return 130
+    destination = destination_for(parent, repo_id, output_name)
 
     console.print(f"[bold]Reading file list for {repo_id}[/bold]")
     files = list_repository_files(repo_id, revision=args.revision)
