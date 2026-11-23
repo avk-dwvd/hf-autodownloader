@@ -41,17 +41,39 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Parent directory for downloads (prompted for when omitted)",
     )
+    parser.add_argument(
+        "--output-name",
+        help="Download folder name (defaults to <owner>_<repo-name>)",
+    )
     return parser
 
 
-def destination_for(parent: Path, repo_id: str) -> Path:
-    """Resolve a repository ID into a safe, readable child directory name."""
+def default_output_name(repo_id: str) -> str:
+    """Build the default folder name from a repository ID."""
     directory_name = re.sub(r"[^A-Za-z0-9._-]+", "_", repo_id.strip().replace("/", "_"))
     directory_name = directory_name.strip("._-")
     if not directory_name or directory_name in {".", ".."}:
         raise ValueError(
             "Repository ID cannot be used as a destination directory name."
         )
+    return directory_name
+
+
+def destination_for(
+    parent: Path,
+    repo_id: str,
+    output_name: str | None = None,
+) -> Path:
+    """Resolve a repository into a safe, readable child directory."""
+    directory_name = (output_name or default_output_name(repo_id)).strip()
+    if (
+        not directory_name
+        or directory_name in {".", ".."}
+        or "/" in directory_name
+        or "\\" in directory_name
+        or "\0" in directory_name
+    ):
+        raise ValueError("Output folder name must be a single valid folder name.")
     return parent.expanduser().resolve() / directory_name
 
 
@@ -80,7 +102,7 @@ def run(args: argparse.Namespace) -> int:
         console.print("[yellow]Cancelled.[/yellow]")
         return 130
     parent = parent.expanduser().resolve()
-    destination = destination_for(parent, repo_id)
+    destination = destination_for(parent, repo_id, args.output_name)
 
     console.print(f"[bold]Reading file list for {repo_id}[/bold]")
     files = list_repository_files(repo_id, revision=args.revision)
