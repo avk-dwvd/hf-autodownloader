@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hf-autodownloader"
-version = "0.1.0"
+version = "1.0.0"
 description = "Interactive CLI for choosing and downloading files from Hugging Face Hub repositories."
 readme = "README.md"
 license = { file = "LICENSE.md" }
