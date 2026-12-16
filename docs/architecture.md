@@ -21,7 +21,8 @@ source venv/bin/activate
 python -m pip install -r requirements-lint.txt -r requirements-docs.txt
 ruff check .
 ruff format --check .
+python -m unittest discover -s tests
 mkdocs build --strict
 ```
 
-The CLI currently has no automated test suite. Smoke checks such as `hf-autodownloader --help` and `python -m compileall src/hf_autodownloader` do not contact Hugging Face. Avoid invoking real downloads as a routine check.
+The offline regression suite uses the Python standard library. Smoke checks such as `hf-autodownloader --help` and `python -m compileall src/hf_autodownloader` do not contact Hugging Face. Avoid invoking real downloads as a routine check.

@@ -10,7 +10,7 @@ This is a small Python CLI with modules in `src/hf_autodownloader/`:
 - `src/hf_autodownloader/downloader.py` connects Hub transfer updates to Rich progress displays.
 - `pyproject.toml` lists runtime dependencies; `README.md` documents setup and usage.
 
-There is no separate test or asset directory. Keep responsibilities in their existing modules; put shared workflow decisions in `src/hf_autodownloader/main.py` rather than coupling API code to terminal prompts.
+Offline regression tests are in `tests/`; there is no separate asset directory. Keep responsibilities in their existing modules; put shared workflow decisions in `src/hf_autodownloader/main.py` rather than coupling API code to terminal prompts.
 
 ## Build, Test, and Development Commands
 
@@ -22,6 +22,7 @@ source venv/bin/activate
 python -m pip install -r requirements-lint.txt -r requirements-docs.txt
 ruff check .
 ruff format --check .
+python -m unittest discover -s tests
 mkdocs build --strict
 ```
 
@@ -33,7 +34,7 @@ Use Python 3.10+ syntax, four-space indentation, type hints on public interfaces
 
 ## Testing Guidelines
 
-The repository currently has no test framework or test suite. For behavior changes, add focused automated coverage if a test framework is introduced; avoid tests that depend on network access or a particular remote repository. Verify CLI parsing and imports locally without downloading Hub content.
+Use the standard-library unittest suite for focused behavior coverage; avoid tests that depend on network access or a particular remote repository. Verify CLI parsing and imports locally without downloading Hub content.
 
 ## Commit & Pull Request Guidelines
 

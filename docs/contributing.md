@@ -23,6 +23,7 @@ hf-autodownloader --help
 python -m compileall src/hf_autodownloader
 ruff check .
 ruff format --check .
+python -m unittest discover -s tests
 mkdocs build --strict
 ```
 

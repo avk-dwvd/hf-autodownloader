@@ -21,6 +21,7 @@ from .tui import (
 )
 
 console = Console()
+error_console = Console(stderr=True)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -66,13 +67,16 @@ def destination_for(
     output_name: str | None = None,
 ) -> Path:
     """Resolve a repository into a safe, readable child directory."""
-    directory_name = (output_name or default_output_name(repo_id)).strip()
+    directory_name = (
+        default_output_name(repo_id) if output_name is None else output_name
+    ).strip()
     if (
         not directory_name
         or directory_name in {".", ".."}
         or "/" in directory_name
         or "\\" in directory_name
         or "\0" in directory_name
+        or ":" in directory_name
     ):
         raise ValueError("Output folder name must be a single valid folder name.")
     return parent.expanduser().resolve() / directory_name
@@ -86,19 +90,15 @@ def run(args: argparse.Namespace) -> int:
     repo_id = repo_id.strip()
     if (
         not repo_id
-        or "/" not in repo_id
+        or len(repo_id.split("/")) != 2
         or any(part in {"", ".", ".."} for part in repo_id.split("/"))
     ):
-        console.print(
-            "[red]Enter a repository ID in owner/name form.[/red]", stderr=True
-        )
+        error_console.print("[red]Enter a repository ID in owner/name form.[/red]")
         return 2
 
     parent = args.parent_dir
     if parent is None:
         parent = ask_for_parent_directory()
-    elif not parent.is_absolute():
-        parent = (Path.cwd() / parent).resolve()
     if parent is None:
         console.print("[yellow]Cancelled.[/yellow]")
         return 130
@@ -153,7 +153,7 @@ def main() -> int:
         )
         return 130
     except (HfHubHTTPError, OSError, ValueError) as error:
-        console.print(f"[red]Error: {error}[/red]", stderr=True)
+        error_console.print(f"[red]Error: {error}[/red]")
         return 1
 
 

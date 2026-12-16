@@ -56,7 +56,7 @@ def ask_for_output_name(default_name: str) -> str | None:
         name = value.strip()
         if not name or name in {".", ".."}:
             return "Enter a valid folder name."
-        if "/" in name or "\\" in name or "\0" in name:
+        if "/" in name or "\\" in name or "\0" in name or ":" in name:
             return "Enter one folder name without path separators."
         return True
 

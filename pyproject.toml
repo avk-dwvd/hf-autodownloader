@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hf-autodownloader"
-version = "1.0.0"
+version = "1.0.1"
 description = "Interactive CLI for choosing and downloading files from Hugging Face Hub repositories."
 readme = "README.md"
 license = { file = "LICENSE.md" }
@@ -17,7 +17,7 @@ classifiers = [
     "Topic :: System :: Archiving",
     "Topic :: Utilities",
 ]
-dependencies = ["huggingface_hub>=0.26", "questionary>=2.0", "rich>=13.7"]
+dependencies = ["huggingface_hub>=0.26", "questionary>=2.0", "rich>=13.7", "tqdm>=4.42.1"]
 
 [project.urls]
 Homepage = "https://github.com/avk-dwvd/hf-autodownloader"

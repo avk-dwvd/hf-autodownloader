@@ -59,7 +59,20 @@ def download_repository_file(
 ) -> Path:
     """Download one file into destination while retaining its repository path."""
     relative_path = PurePosixPath(file_path)
-    if relative_path.is_absolute() or ".." in relative_path.parts:
+    if (
+        not file_path
+        or relative_path == PurePosixPath(".")
+        or relative_path.is_absolute()
+        or ".." in relative_path.parts
+        or "\\" in file_path
+        or "\0" in file_path
+        or ":" in file_path
+    ):
+        raise ValueError(f"Unsafe repository path: {file_path!r}")
+
+    # Existing symlinks must not redirect a repository path outside the destination.
+    root = destination.resolve()
+    if not (root / relative_path.as_posix()).resolve().is_relative_to(root):
         raise ValueError(f"Unsafe repository path: {file_path!r}")
 
     result = hf_hub_download(
