@@ -13,7 +13,10 @@ Runtime dependencies are declared in `pyproject.toml`. Developer tooling has sep
 
 ## Development commands
 
+From a repository checkout, set up an editable install and run the checks:
+
 ```bash
+make setup
 source venv/bin/activate
 python -m pip install -r requirements-lint.txt -r requirements-docs.txt
 ruff check .

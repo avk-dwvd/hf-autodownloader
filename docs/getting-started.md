@@ -6,12 +6,15 @@ Use Python 3.10 or newer. For private or gated repositories, configure a Hugging
 
 ## Install
 
-From the repository root:
+Install the published package from PyPI:
 
 ```bash
-make setup
-source venv/bin/activate
+pip install hf-autodownloader
 ```
+
+A virtual environment is recommended. On macOS or Linux, create and activate one
+before installing with `python3 -m venv venv` and `source venv/bin/activate`.
+For an editable install from a checkout, see the [contributing guide](contributing.md).
 
 ## Run
 

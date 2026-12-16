@@ -1,6 +1,6 @@
 # License
 
-**hf-autodownloader** is licensed under the [MIT License](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE).
+**hf-autodownloader** is licensed under the [MIT License](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE.md).
 
 Copyright © 2026 [avk-dwvd](https://github.com/avk-dwvd).
 
@@ -19,4 +19,4 @@ When distributing the software or substantial portions of it, you must preserve 
 
 The software is provided **as-is**, without warranty.
 
-For the complete legal terms, see the [LICENSE file on GitHub](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE).
+For the complete legal terms, see the [LICENSE file on GitHub](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE.md).

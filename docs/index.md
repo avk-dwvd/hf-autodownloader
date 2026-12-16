@@ -7,7 +7,7 @@ Use the guides to [install and run the CLI](getting-started.md), understand its 
 ## How it works
 
 1. Enter a Hugging Face model repository ID, or pass it as a command-line argument.
-2. Choose a parent directory for downloaded files.
+2. Choose a parent directory and destination folder name.
 3. Browse the paginated file list and select the files to download.
 4. Review the selection summary and confirm before downloading.
 
