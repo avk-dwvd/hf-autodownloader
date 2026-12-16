@@ -2,30 +2,30 @@
 
 ## Project Structure & Module Organization
 
-This is a small Python CLI with modules in the repository root:
+This is a small Python CLI with modules in `src/hf_autodownloader/`:
 
-- `main.py` parses arguments and coordinates the interactive workflow.
-- `api.py` lists Hugging Face model repository files and downloads individual files.
-- `tui.py` contains Questionary prompts, pagination, selection summaries, and confirmation.
-- `downloader.py` connects Hub transfer updates to Rich progress displays.
-- `requirements.txt` lists runtime dependencies; `README.md` documents setup and usage.
+- `src/hf_autodownloader/main.py` parses arguments and coordinates the interactive workflow.
+- `src/hf_autodownloader/api.py` lists Hugging Face model repository files and downloads individual files.
+- `src/hf_autodownloader/tui.py` contains Questionary prompts, pagination, selection summaries, and confirmation.
+- `src/hf_autodownloader/downloader.py` connects Hub transfer updates to Rich progress displays.
+- `pyproject.toml` lists runtime dependencies; `README.md` documents setup and usage.
 
-There is no separate test or asset directory. Keep responsibilities in their existing modules; put shared workflow decisions in `main.py` rather than coupling API code to terminal prompts.
+There is no separate test or asset directory. Keep responsibilities in their existing modules; put shared workflow decisions in `src/hf_autodownloader/main.py` rather than coupling API code to terminal prompts.
 
 ## Build, Test, and Development Commands
 
 Create and activate a local environment, then install dependencies:
 
 ```bash
-python3 -m venv venv
+make setup
 source venv/bin/activate
-python -m pip install -r requirements.txt -r requirements-lint.txt -r requirements-docs.txt
+python -m pip install -r requirements-lint.txt -r requirements-docs.txt
 ruff check .
 ruff format --check .
 mkdocs build --strict
 ```
 
-Run interactively with `python3 main.py`, or provide a repository ID, for example `python3 main.py openai-community/gpt2 --parent-dir ~/Downloads`. Use `python3 main.py --help` to inspect options. For a local syntax/import smoke check, run `python -m compileall main.py api.py tui.py downloader.py`. Do not run real repository downloads as a routine check; downloading requires explicit selection and confirmation in the CLI.
+Run interactively with `hf-autodownloader`, or provide a repository ID, for example `hf-autodownloader openai-community/gpt2 --parent-dir ~/Downloads`. Use `hf-autodownloader --help` to inspect options. For a local syntax/import smoke check, run `python -m compileall src/hf_autodownloader`. Do not run real repository downloads as a routine check; downloading requires explicit selection and confirmation in the CLI.
 
 ## Coding Style & Naming Conventions
 

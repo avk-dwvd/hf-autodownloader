@@ -10,9 +10,9 @@ from pathlib import Path
 from huggingface_hub.utils import HfHubHTTPError
 from rich.console import Console
 
-from api import list_repository_files
-from downloader import download_files
-from tui import (
+from .api import list_repository_files
+from .downloader import download_files
+from .tui import (
     ask_for_output_name,
     ask_for_parent_directory,
     ask_for_repository,

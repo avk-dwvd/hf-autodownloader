@@ -8,7 +8,7 @@ import questionary
 from questionary import Choice
 from rich.console import Console
 
-from api import RepositoryFile
+from .api import RepositoryFile
 
 console = Console()
 PAGE_SIZE = 25

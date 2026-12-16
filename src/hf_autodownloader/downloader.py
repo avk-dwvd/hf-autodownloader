@@ -16,7 +16,7 @@ from rich.progress import (
 from rich.text import Text
 from tqdm.auto import tqdm
 
-from api import RepositoryFile, download_repository_file
+from .api import RepositoryFile, download_repository_file
 
 
 def _rich_tqdm(progress: Progress, task_id: int) -> type[tqdm]:

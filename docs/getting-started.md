@@ -9,10 +9,8 @@ Use Python 3.10 or newer. For private or gated repositories, configure a Hugging
 From the repository root:
 
 ```bash
-python3 -m venv venv
+make setup
 source venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
 ## Run
@@ -20,14 +18,14 @@ python -m pip install -r requirements.txt
 Start with interactive repository entry:
 
 ```bash
-python3 main.py
+hf-autodownloader
 ```
 
 Or provide the repository ID and optional parent directory and revision:
 
 ```bash
-python3 main.py openai-community/gpt2 --parent-dir ~/Downloads \
+hf-autodownloader openai-community/gpt2 --parent-dir ~/Downloads \
   --output-name gpt2-experiment --revision main
 ```
 
-Use `python3 main.py --help` to see all options. When the parent directory is omitted, the CLI prompts for it and defaults to the current directory. Unless `--output-name` is supplied, the CLI prompts for the destination folder name and pre-fills the default `<owner>_<repo-name>` value. Supplying `--output-name` skips that prompt. The file chooser shows repository paths and available sizes in pages. Confirm the summary to begin downloading; declining confirmation exits without downloading.
+Use `hf-autodownloader --help` to see all options. When the parent directory is omitted, the CLI prompts for it and defaults to the current directory. Unless `--output-name` is supplied, the CLI prompts for the destination folder name and pre-fills the default `<owner>_<repo-name>` value. Supplying `--output-name` skips that prompt. The file chooser shows repository paths and available sizes in pages. Confirm the summary to begin downloading; declining confirmation exits without downloading.

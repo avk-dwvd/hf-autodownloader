@@ -5,16 +5,14 @@ An interactive command-line tool for choosing files from a Hugging Face Hub repo
 ## Setup
 
 ```bash
-python3 -m venv venv
+make setup
 source venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
 ## Usage
 
 ```bash
-python3 main.py [repo_id]
+hf-autodownloader [repo_id]
 ```
 
 Pass a repository ID such as `openai-community/gpt2`, or omit it to enter one interactively. The tool prompts for a parent directory, lets you choose files from a paginated list, summarizes the selection, and asks for confirmation before downloading. Files are placed under `<parent>/<owner>_<repository>` by default, preserving their paths inside that directory. For example, `meta-llama/Llama-3-8B` is stored in a `meta-llama_Llama-3-8B` folder.
@@ -22,19 +20,19 @@ Pass a repository ID such as `openai-community/gpt2`, or omit it to enter one in
 Optional arguments let scripts or repeat users skip the repository and/or parent-directory prompt:
 
 ```bash
-python3 main.py openai-community/gpt2 --parent-dir ~/Downloads --revision main
+hf-autodownloader openai-community/gpt2 --parent-dir ~/Downloads --revision main
 ```
 
-Use `python3 main.py --help` to see all options. Downloads start only after you confirm the file summary. Press Ctrl+C to stop; files already completed remain in place.
+Use `hf-autodownloader --help` to see all options. Downloads start only after you confirm the file summary. Press Ctrl+C to stop; files already completed remain in place.
 
 Private or gated repositories require an available Hugging Face token (for example, one configured with `hf auth login`). No files are downloaded until the final confirmation is accepted.
 
 ## Project layout
 
-- `main.py` parses arguments and coordinates the workflow.
-- `api.py` lists repository files and metadata and wraps `hf_hub_download`.
-- `tui.py` contains the Questionary prompts and paginated file selection.
-- `downloader.py` coordinates downloads and adapts Hub transfer updates to Rich progress bars.
+- `src/hf_autodownloader/main.py` parses arguments and coordinates the workflow.
+- `src/hf_autodownloader/api.py` lists repository files and metadata and wraps `hf_hub_download`.
+- `src/hf_autodownloader/tui.py` contains the Questionary prompts and paginated file selection.
+- `src/hf_autodownloader/downloader.py` coordinates downloads and adapts Hub transfer updates to Rich progress bars.
 
 ## Development history
 
@@ -45,7 +43,7 @@ git log --oneline
 git status
 ```
 
-Runtime dependencies use minimum supported versions in `requirements.txt`.
+Runtime dependencies are declared in `pyproject.toml`.
 
 ## License
 
