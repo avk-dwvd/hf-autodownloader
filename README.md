@@ -40,7 +40,7 @@ Private or gated repositories require an available Hugging Face token (for examp
 
 ## Development
 
-For an editable development install, clone the repository and run `make setup`, then activate the virtual environment with `source venv/bin/activate`. See the [contributing guide](docs/contributing.md) for checks and documentation work.
+For an editable development install, clone the repository and run `make setup`, then activate the virtual environment with `source venv/bin/activate`. See the [contributing guide](https://github.com/avk-dwvd/hf-autodownloader/blob/main/docs/contributing.md) for checks and documentation work.
 
 ## Development history
 
@@ -55,7 +55,7 @@ Runtime dependencies are declared in `pyproject.toml`.
 
 ## License
 
-hf-autodownloader is licensed under the [MIT License](LICENSE.md).
+hf-autodownloader is licensed under the [MIT License](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE.md).
 
 You are free to use, modify, redistribute, and commercially use this software, provided that the original copyright and license notice are preserved.
 

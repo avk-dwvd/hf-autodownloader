@@ -19,4 +19,4 @@ When distributing the software or substantial portions of it, you must preserve 
 
 The software is provided **as-is**, without warranty.
 
-For the complete legal terms, see the [LICENSE file on GitHub](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE.md).
+For the complete legal terms, see [LICENSE.md on GitHub](https://github.com/avk-dwvd/hf-autodownloader/blob/main/LICENSE.md).
