@@ -60,3 +60,6 @@ hf-autodownloader is licensed under the [MIT License](https://github.com/avk-dwv
 You are free to use, modify, redistribute, and commercially use this software, provided that the original copyright and license notice are preserved.
 
 Copyright © 2026 [avk-dwvd](https://github.com/avk-dwvd).
+
+<img width="120" height="120" alt="AVKAvatar" src="https://github.com/user-attachments/assets/49e2d072-c322-42e1-ba2f-fc36fe8724c4" />
+
