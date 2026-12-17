@@ -4,6 +4,12 @@ An interactive command-line tool for choosing files from a Hugging Face Hub mode
 
 Use the guides to [install and run the CLI](getting-started.md), understand its [module layout](architecture.md), or [contribute changes](contributing.md).
 
+For a quick start with Python 3.10 or newer:
+```shell
+python -m pip install hf-autodownloader
+hf-autodownloader
+```
+
 ## How it works
 
 1. Enter a Hugging Face model repository ID, or pass it as a command-line argument.
